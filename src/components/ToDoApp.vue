@@ -63,18 +63,39 @@ export default {
 
 
 
-      tasks: [
+     tasks: [
+
        {
         name: 'buy banana from the store.',
         status: 'to-do'
        },
+
        {
         name: 'go to the gym in the morning.',
         status: 'in-progress'
        }
-      ]
+     ]
     }
   },
+
+  mounted() {
+      if(typeof window !== 'undefined' && localStorage.tasks){
+        this.tasks = JSON.parse(localStorage.tasks);
+      }
+  },
+
+  watch: {
+    tasks: {
+      handler(newTasks){
+              if(typeof window !== 'undefined'){
+                localStorage.tasks = JSON.stringify(newTasks);
+              }
+      },
+      deep: true
+    }
+  },
+  
+ 
  
   methods: {
     submitTask(){
